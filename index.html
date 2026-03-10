@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bahçe Tadı – Cafe & Bistro | Akyazı, Sakarya</title>
+  <meta name="description" content="Bahçe Tadı, Akyazı'da kahvaltıdan tatlıya, kahveden akşam buluşmalarına uzanan lezzet dolu bir deneyim sunan bahçeli, aile dostu kafe-restoran." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&family=Lato:wght@300;400;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream:      '#FDF6EC',
+            'cream-dk': '#F5E9D4',
+            bark:       '#3E2723',
+            'bark-md':  '#6D4C41',
+            'bark-lt':  '#A1887F',
+            moss:       '#3A7D44',
+            'moss-lt':  '#6ABF69',
+            'moss-pl':  '#E8F5E9',
+            gold:       '#F4C430',
+            'gold-pl':  '#FFF9E6',
+            ember:      '#D32F2F',
+            cobalt:     '#1565C0',
+            tangerine:  '#E65100',
+          },
+          fontFamily: {
+            serif:   ['"Playfair Display"', 'Georgia', 'serif'],
+            script:  ['"Dancing Script"', 'cursive'],
+            sans:    ['Lato', 'sans-serif'],
+          },
+          boxShadow: {
+            'card':    '0 4px 20px rgba(62,39,35,.12), 0 1px 4px rgba(62,39,35,.06)',
+            'card-lg': '0 16px 40px rgba(62,39,35,.18), 0 4px 12px rgba(62,39,35,.08)',
+            'green':   '0 8px 24px rgba(58,125,68,.30)',
+            'gold':    '0 8px 24px rgba(244,196,48,.35)',
+          },
+          letterSpacing: {
+            tight2: '-0.03em',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Lato', sans-serif; }
+
+    ::-webkit-scrollbar { width: 7px; }
+    ::-webkit-scrollbar-track { background: #F5E9D4; }
+    ::-webkit-scrollbar-thumb { background: #3A7D44; border-radius: 4px; }
+
+    /* Logo letter colors */
+    .l-b { color: #F4C430; }
+    .l-a { color: #3A7D44; }
+    .l-h { color: #D32F2F; }
+    .l-c { color: #1565C0; }
+    .l-e { color: #F4C430; }
+    .l-t { color: #D32F2F; }
+    .l-a2{ color: #3A7D44; }
+    .l-d { color: #1565C0; }
+    .l-i { color: #E65100; }
+
+    /* Reveal animation */
+    .reveal { opacity:0; transform:translateY(28px); transition: opacity .65s cubic-bezier(.22,1,.36,1), transform .65s cubic-bezier(.22,1,.36,1); }
+    .reveal.delay-1 { transition-delay:.1s; }
+    .reveal.delay-2 { transition-delay:.2s; }
+    .reveal.delay-3 { transition-delay:.3s; }
+    .reveal.delay-4 { transition-delay:.4s; }
+    .reveal.visible  { opacity:1; transform:translateY(0); }
+
+    /* Hero fade */
+    @keyframes fadeUp { from { opacity:0; transform:translateY(36px); } to { opacity:1; transform:translateY(0); } }
+    .anim-0 { animation: fadeUp .8s cubic-bezier(.22,1,.36,1) both; }
+    .anim-1 { animation: fadeUp .8s .12s cubic-bezier(.22,1,.36,1) both; }
+    .anim-2 { animation: fadeUp .8s .22s cubic-bezier(.22,1,.36,1) both; }
+    .anim-3 { animation: fadeUp .8s .32s cubic-bezier(.22,1,.36,1) both; }
+    .anim-4 { animation: fadeUp .8s .44s cubic-bezier(.22,1,.36,1) both; }
+    .anim-5 { animation: fadeUp .8s .56s cubic-bezier(.22,1,.36,1) both; }
+
+    /* Float */
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-18px)} }
+    .float-anim { animation: float 4s ease-in-out infinite; }
+
+    /* Sway */
+    @keyframes sway { 0%,100%{transform:rotate(-5deg) scale(1)} 50%{transform:rotate(5deg) scale(1.04)} }
+    .sway { animation: sway 7s ease-in-out infinite; }
+
+    /* Grain overlay */
+    .grain::after {
+      content:''; position:absolute; inset:0; pointer-events:none; z-index:10;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      background-size: 180px;
+      opacity:.5; mix-blend-mode:overlay;
+    }
+
+    /* Nav active */
+    .nav-link { position:relative; }
+    .nav-link::after { content:''; position:absolute; bottom:-4px; left:0; right:0; height:2px; background:#3A7D44; transform:scaleX(0); transform-origin:left; transition:transform .25s cubic-bezier(.22,1,.36,1); }
+    .nav-link:hover::after { transform:scaleX(1); }
+
+    /* Tab active */
+    .tab-btn.active { background:#F4C430 !important; color:#3E2723 !important; border-color:#F4C430 !important; }
+
+    /* Form focus */
+    input:focus, select:focus, textarea:focus { outline:none; border-color:#3A7D44 !important; box-shadow:0 0 0 3px rgba(58,125,68,.15); }
+
+    /* Scroll-top show */
+    #scrollTop { opacity:0; transform:translateY(12px); transition:opacity .3s, transform .3s; pointer-events:none; }
+    #scrollTop.show { opacity:1; transform:translateY(0); pointer-events:all; }
+  </style>
+</head>
+<body class="bg-cream text-bark overflow-x-hidden">
+
+<!-- ═══ NAVBAR ═══ -->
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-[5%] h-[72px] bg-cream/95 backdrop-blur-md border-b border-cream-dk shadow-[0_2px_20px_rgba(62,39,35,.10)] transition-all duration-300">
+  <a href="#" class="flex items-center gap-2 no-underline">
+    <div>
+      <div class="font-serif font-black text-[1.55rem] leading-none tracking-tight2">
+        <span class="l-b">b</span><span class="l-a">a</span><span class="l-h">h</span><span class="l-c">ç</span><span class="l-e">e</span><span class="mx-[3px] text-bark"> </span><span class="l-t">t</span><span class="l-a2">a</span><span class="l-d">d</span><span class="l-i">ı</span>
+      </div>
+      <span class="text-[.6rem] text-bark-lt font-bold tracking-[2px] uppercase block mt-[3px]">Cafe &amp; Bistro</span>
+    </div>
+  </a>
+
+  <ul class="hidden md:flex gap-8 list-none items-center">
+    <li><a href="#hakkimizda" class="nav-link text-bark-md text-sm font-bold uppercase tracking-[.5px] no-underline hover:text-moss transition-colors duration-200">Hakkımızda</a></li>
+    <li><a href="#menu" class="nav-link text-bark-md text-sm font-bold uppercase tracking-[.5px] no-underline hover:text-moss transition-colors duration-200">Menü</a></li>
+    <li><a href="#aile" class="nav-link text-bark-md text-sm font-bold uppercase tracking-[.5px] no-underline hover:text-moss transition-colors duration-200">Aile Dostu</a></li>
+    <li><a href="#yorumlar" class="nav-link text-bark-md text-sm font-bold uppercase tracking-[.5px] no-underline hover:text-moss transition-colors duration-200">Yorumlar</a></li>
+    <li><a href="#iletisim" class="bg-moss text-white text-sm font-bold px-5 py-2 rounded-full no-underline hover:bg-bark transition-colors duration-200 shadow-green">Rezervasyon</a></li>
+  </ul>
+
+  <button id="menuBtn" class="md:hidden flex flex-col gap-[5px] p-2 cursor-pointer bg-transparent border-0" onclick="toggleMobileMenu()">
+    <span class="w-6 h-[2px] bg-bark rounded block transition-all duration-300"></span>
+    <span class="w-6 h-[2px] bg-bark rounded block transition-all duration-300"></span>
+    <span class="w-6 h-[2px] bg-bark rounded block transition-all duration-300"></span>
+  </button>
+</nav>
+
+<!-- Mobile menu -->
+<div id="mobileMenu" class="hidden fixed top-[72px] left-0 right-0 z-40 bg-cream border-b border-cream-dk shadow-card-lg px-[5%] py-6 flex flex-col gap-5">
+  <a href="#hakkimizda" class="text-bark-md font-bold uppercase text-sm no-underline" onclick="toggleMobileMenu()">Hakkımızda</a>
+  <a href="#menu" class="text-bark-md font-bold uppercase text-sm no-underline" onclick="toggleMobileMenu()">Menü</a>
+  <a href="#aile" class="text-bark-md font-bold uppercase text-sm no-underline" onclick="toggleMobileMenu()">Aile Dostu</a>
+  <a href="#yorumlar" class="text-bark-md font-bold uppercase text-sm no-underline" onclick="toggleMobileMenu()">Yorumlar</a>
+  <a href="#iletisim" class="bg-moss text-white text-sm font-bold px-5 py-2 rounded-full no-underline text-center" onclick="toggleMobileMenu()">Rezervasyon</a>
+</div>
+
+
+<!-- ═══ HERO ═══ -->
+<section id="hero" class="relative min-h-screen flex items-center pt-[100px] pb-16 px-[5%] grain overflow-hidden">
+  <!-- Background radial gradients -->
+  <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(ellipse 72% 60% at 82% 50%, rgba(106,191,105,.18) 0%, transparent 62%), radial-gradient(ellipse 50% 80% at 8% 80%, rgba(244,196,48,.13) 0%, transparent 62%), radial-gradient(ellipse 45% 45% at 55% 8%, rgba(58,125,68,.10) 0%, transparent 55%);"></div>
+
+  <!-- Botanical SVG leaves -->
+  <svg class="absolute top-[12%] left-[2%] w-20 sway opacity-30 pointer-events-none" viewBox="0 0 80 80" fill="none">
+    <path d="M10 70 Q40 10 70 10 Q50 50 10 70Z" fill="#3A7D44"/>
+    <path d="M15 68 Q40 20 65 18" stroke="#6ABF69" stroke-width="1.5" fill="none"/>
+  </svg>
+  <svg class="absolute bottom-[18%] left-[6%] w-14 sway opacity-25 pointer-events-none" style="animation-delay:-3s" viewBox="0 0 60 60" fill="none">
+    <path d="M5 55 Q30 5 55 10 Q35 40 5 55Z" fill="#F4C430"/>
+  </svg>
+  <svg class="absolute top-[22%] right-[52%] w-12 sway opacity-20 pointer-events-none" style="animation-delay:-1.5s" viewBox="0 0 50 50" fill="none">
+    <path d="M5 45 Q25 5 45 15 Q30 35 5 45Z" fill="#3A7D44"/>
+  </svg>
+
+  <!-- Content -->
+  <div class="relative z-10 max-w-[620px]">
+    <!-- Badge -->
+    <div class="anim-0 inline-flex items-center gap-2 bg-moss-pl text-moss border border-moss/20 px-4 py-1.5 rounded-full text-[.75rem] font-bold tracking-[1px] uppercase mb-6">
+      <span class="text-gold">★★★★</span> 4.3 / 5 · Akyazı'nın Sevilen Mekanı
+    </div>
+
+    <h1 class="anim-1 font-serif font-black text-bark leading-[1.12] tracking-tight2 mb-4" style="font-size:clamp(2.4rem,5vw,3.9rem)">
+      Bahçede <em class="not-italic text-moss">Huzur</em>,<br/>Masada Lezzet
+    </h1>
+
+    <p class="anim-2 text-bark-md italic text-lg mb-3">
+      Akyazı'da kahvaltının ve keyifli molaların en özel adresi
+    </p>
+
+    <p class="anim-3 text-bark-md text-[.95rem] leading-[1.85] max-w-[520px]">
+      Kahvaltıdan tatlıya, kahveden akşam buluşmalarına uzanan lezzet dolu bir deneyim… Akyazı'da bahçeli, huzurlu ve özenli bir mekan arıyorsanız Bahçe Tadı sizi bekliyor.
+    </p>
+
+    <!-- CTAs -->
+    <div class="anim-4 flex flex-wrap gap-4 mt-10">
+      <a href="#iletisim" class="inline-flex items-center gap-2 bg-moss text-white px-8 py-3.5 rounded-full font-bold text-[.95rem] no-underline shadow-green hover:bg-bark transition-colors duration-200 hover:-translate-y-[2px] transform">
+        🌿 Rezervasyon Yap
+      </a>
+      <a href="#menu" class="inline-flex items-center gap-2 border-2 border-moss text-moss px-8 py-3.5 rounded-full font-bold text-[.95rem] no-underline hover:bg-moss hover:text-white transition-all duration-200 hover:-translate-y-[2px] transform">
+        📋 Menüyü Gör
+      </a>
+    </div>
+
+    <!-- Stats -->
+    <div class="anim-5 flex gap-8 mt-10">
+      <div class="text-center">
+        <span class="font-serif font-bold text-[1.8rem] text-moss leading-none block">4.3</span>
+        <span class="text-[.7rem] text-bark-lt tracking-[1px] uppercase mt-1 block">Müşteri Puanı</span>
+      </div>
+      <div class="w-px bg-cream-dk"></div>
+      <div class="text-center">
+        <span class="font-serif font-bold text-[1.8rem] text-moss leading-none block">500+</span>
+        <span class="text-[.7rem] text-bark-lt tracking-[1px] uppercase mt-1 block">Mutlu Misafir</span>
+      </div>
+      <div class="w-px bg-cream-dk"></div>
+      <div class="text-center">
+        <span class="font-serif font-bold text-[1.3rem] text-moss leading-none block">Akyazı</span>
+        <span class="text-[.7rem] text-bark-lt tracking-[1px] uppercase mt-1 block">Sakarya</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero visual — rich botanical composition -->
+  <div class="absolute right-0 top-0 bottom-0 w-[46%] flex items-center justify-center overflow-hidden pointer-events-none"
+       style="background: radial-gradient(ellipse 90% 75% at 62% 50%, rgba(232,245,233,.95) 0%, transparent 75%);">
+
+    <!-- Decorative rings -->
+    <div class="absolute w-[480px] h-[480px] rounded-full border border-moss/10" style="top:50%;left:50%;transform:translate(-50%,-50%)"></div>
+    <div class="absolute w-[540px] h-[540px] rounded-full border border-dashed border-gold/15" style="top:50%;left:50%;transform:translate(-50%,-50%)"></div>
+
+    <!-- Main plate -->
+    <div class="float-anim relative" style="width:340px;height:340px">
+      <!-- Plate shadow -->
+      <div class="absolute rounded-full" style="width:300px;height:32px;background:rgba(62,39,35,.14);filter:blur(18px);bottom:-10px;left:50%;transform:translateX(-50%)"></div>
+
+      <!-- Plate -->
+      <div class="rounded-full w-full h-full flex items-center justify-center relative"
+           style="background:radial-gradient(circle at 32% 28%, #fff9f2, #f0ddbf); box-shadow:0 24px 64px rgba(62,39,35,.20), inset 0 0 48px rgba(244,196,48,.12), inset 0 -8px 24px rgba(62,39,35,.08);">
+        <!-- Inner ring -->
+        <div class="absolute inset-5 rounded-full border-2 border-bark/10"></div>
+        <div class="absolute inset-9 rounded-full border border-dashed border-moss/25"></div>
+
+        <!-- Center SVG breakfast illustration -->
+        <svg viewBox="0 0 180 180" width="210" height="210" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Plate rim accent -->
+          <circle cx="90" cy="90" r="82" stroke="#D4A96A" stroke-width="1.5" stroke-dasharray="4 3" opacity=".4"/>
+          <!-- Coffee cup -->
+          <rect x="60" y="80" width="42" height="30" rx="6" fill="#6D4C41" opacity=".9"/>
+          <rect x="62" y="82" width="38" height="8" rx="3" fill="#A1887F" opacity=".6"/>
+          <path d="M102 90 Q114 90 114 100 Q114 110 102 110" stroke="#6D4C41" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          <rect x="60" y="110" width="42" height="4" rx="2" fill="#A1887F" opacity=".5"/>
+          <!-- Steam -->
+          <path d="M72 78 Q74 70 72 62" stroke="#A1887F" stroke-width="2" fill="none" stroke-linecap="round" opacity=".5"/>
+          <path d="M81 76 Q83 67 81 58" stroke="#A1887F" stroke-width="2" fill="none" stroke-linecap="round" opacity=".4"/>
+          <path d="M90 78 Q92 70 90 62" stroke="#A1887F" stroke-width="2" fill="none" stroke-linecap="round" opacity=".35"/>
+          <!-- Honey jar -->
+          <rect x="110" y="75" width="26" height="34" rx="8" fill="#F4C430" opacity=".9"/>
+          <rect x="113" y="71" width="20" height="7" rx="3" fill="#E6A000"/>
+          <path d="M116 90 Q123 84 130 90 Q123 96 116 90Z" fill="#fff" opacity=".4"/>
+          <!-- Leaf garnish top -->
+          <path d="M90 40 Q110 28 122 40 Q108 58 90 40Z" fill="#3A7D44" opacity=".8"/>
+          <path d="M92 41 Q108 32 118 41" stroke="#6ABF69" stroke-width="1" fill="none" opacity=".6"/>
+          <path d="M90 40 Q72 28 60 40 Q74 58 90 40Z" fill="#3A7D44" opacity=".7"/>
+          <path d="M88 41 Q74 32 62 41" stroke="#6ABF69" stroke-width="1" fill="none" opacity=".5"/>
+          <!-- Small berries -->
+          <circle cx="90" cy="145" r="5" fill="#D32F2F" opacity=".8"/>
+          <circle cx="100" cy="140" r="4" fill="#D32F2F" opacity=".7"/>
+          <circle cx="80" cy="140" r="4" fill="#D32F2F" opacity=".7"/>
+          <!-- Bread slice -->
+          <rect x="36" y="95" width="22" height="20" rx="4" fill="#E6A000" opacity=".85"/>
+          <rect x="38" y="97" width="18" height="4" rx="2" fill="#fff" opacity=".3"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Floating mini elements -->
+    <!-- Coffee bean top-right -->
+    <div class="absolute sway" style="top:22%;right:18%;animation-delay:-2s">
+      <div class="w-14 h-14 rounded-full flex items-center justify-center"
+           style="background:linear-gradient(135deg,#fff9f0,#f0ddbf);box-shadow:0 8px 24px rgba(62,39,35,.16)">
+        <span style="font-size:1.6rem">☕</span>
+      </div>
+    </div>
+    <!-- Leaf bottom-left -->
+    <div class="absolute sway" style="bottom:26%;left:18%;animation-delay:-4.5s">
+      <div class="w-11 h-11 rounded-full flex items-center justify-center"
+           style="background:linear-gradient(135deg,#E8F5E9,#c8eacc);box-shadow:0 6px 18px rgba(58,125,68,.20)">
+        <span style="font-size:1.3rem">🌿</span>
+      </div>
+    </div>
+    <!-- Star/sparkle -->
+    <div class="absolute" style="top:34%;left:22%;animation:float 3.2s ease-in-out infinite;animation-delay:-1s">
+      <div class="w-9 h-9 rounded-full flex items-center justify-center"
+           style="background:linear-gradient(135deg,#FFF9E6,#fdeaa0);box-shadow:0 4px 12px rgba(244,196,48,.30)">
+        <span style="font-size:1rem">⭐</span>
+      </div>
+    </div>
+    <!-- Botanical SVG top-left of panel -->
+    <svg class="absolute sway opacity-40" style="top:8%;left:6%;width:70px;animation-delay:-6s" viewBox="0 0 70 90" fill="none">
+      <path d="M35 85 Q35 40 20 10" stroke="#3A7D44" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M20 40 Q35 28 50 38" fill="#3A7D44" opacity=".7"/>
+      <path d="M22 60 Q35 50 46 58" fill="#3A7D44" opacity=".6"/>
+      <path d="M25 75 Q35 67 44 73" fill="#6ABF69" opacity=".5"/>
+    </svg>
+  </div>
+</section>
+
+
+<!-- ═══ FEATURES ═══ -->
+<section class="bg-cream-dk py-24 px-[5%]">
+  <div class="text-center max-w-lg mx-auto mb-12">
+    <div class="inline-flex items-center gap-2 text-moss text-[.72rem] font-bold tracking-[2px] uppercase mb-3">
+      <span class="w-5 h-px bg-moss/40 inline-block"></span>Öne Çıkan Özellikler<span class="w-5 h-px bg-moss/40 inline-block"></span>
+    </div>
+    <h2 class="font-serif font-bold tracking-tight2 text-bark mb-3" style="font-size:clamp(1.7rem,3vw,2.6rem)">
+      Bahçe Tadı'nı <em class="not-italic text-moss">Özel</em> Kılan Şeyler
+    </h2>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+    <!-- Geniş Bahçe – moss green accent -->
+    <div class="reveal bg-cream rounded-[20px] overflow-hidden shadow-card hover:-translate-y-1.5 hover:shadow-card-lg transition-all duration-300 group">
+      <div class="h-1.5" style="background:linear-gradient(90deg,#3A7D44,#6ABF69)"></div>
+      <div class="p-8 text-center">
+        <div class="w-[72px] h-[72px] rounded-[20px] flex items-center justify-center text-[2rem] mx-auto mb-5 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3"
+             style="background:linear-gradient(135deg,#E8F5E9,#c8eacc);box-shadow:0 6px 20px rgba(58,125,68,.20)">🌳</div>
+        <h3 class="font-serif font-bold text-bark text-[1.1rem] mb-2">Geniş Bahçe</h3>
+        <p class="text-bark-md text-sm leading-relaxed">Ferah ve huzurlu açık alanımızda doğayla iç içe rahat bir deneyim.</p>
+      </div>
+    </div>
+    <!-- Aile Dostu – gold accent -->
+    <div class="reveal delay-1 bg-cream rounded-[20px] overflow-hidden shadow-card hover:-translate-y-1.5 hover:shadow-card-lg transition-all duration-300 group">
+      <div class="h-1.5" style="background:linear-gradient(90deg,#F4C430,#f7d96e)"></div>
+      <div class="p-8 text-center">
+        <div class="w-[72px] h-[72px] rounded-[20px] flex items-center justify-center text-[2rem] mx-auto mb-5 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3"
+             style="background:linear-gradient(135deg,#FFF9E6,#fdeaa0);box-shadow:0 6px 20px rgba(244,196,48,.25)">👨‍👩‍👧‍👦</div>
+        <h3 class="font-serif font-bold text-bark text-[1.1rem] mb-2">Aile Dostu</h3>
+        <p class="text-bark-md text-sm leading-relaxed">Çocuk oyun alanıyla donatılmış güvenli ortamda tüm aile keyif yapar.</p>
+      </div>
+    </div>
+    <!-- Zengin Menü – ember/red accent -->
+    <div class="reveal delay-2 bg-cream rounded-[20px] overflow-hidden shadow-card hover:-translate-y-1.5 hover:shadow-card-lg transition-all duration-300 group">
+      <div class="h-1.5" style="background:linear-gradient(90deg,#D32F2F,#ef5350)"></div>
+      <div class="p-8 text-center">
+        <div class="w-[72px] h-[72px] rounded-[20px] flex items-center justify-center text-[2rem] mx-auto mb-5 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3"
+             style="background:linear-gradient(135deg,#fde8e8,#f9c3c3);box-shadow:0 6px 20px rgba(211,47,47,.18)">🍽️</div>
+        <h3 class="font-serif font-bold text-bark text-[1.1rem] mb-2">Zengin Menü</h3>
+        <p class="text-bark-md text-sm leading-relaxed">Kahvaltıdan ana yemeğe geniş menümüzle her damak tadına hitap ediyoruz.</p>
+      </div>
+    </div>
+    <!-- Sıcak Atmosfer – cobalt accent -->
+    <div class="reveal delay-3 bg-cream rounded-[20px] overflow-hidden shadow-card hover:-translate-y-1.5 hover:shadow-card-lg transition-all duration-300 group">
+      <div class="h-1.5" style="background:linear-gradient(90deg,#1565C0,#42a5f5)"></div>
+      <div class="p-8 text-center">
+        <div class="w-[72px] h-[72px] rounded-[20px] flex items-center justify-center text-[2rem] mx-auto mb-5 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3"
+             style="background:linear-gradient(135deg,#e3f2fd,#b3d9f9);box-shadow:0 6px 20px rgba(21,101,192,.18)">☕</div>
+        <h3 class="font-serif font-bold text-bark text-[1.1rem] mb-2">Sıcak Atmosfer</h3>
+        <p class="text-bark-md text-sm leading-relaxed">Antika detaylar ve özgün dekorasyonla uzun oturmaya davet eden kafe havası.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ ABOUT ═══ -->
+<section id="hakkimizda" class="bg-cream py-24 px-[5%]">
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-20 items-center">
+    <!-- Visual -->
+    <div class="reveal relative">
+      <div class="rounded-[28px] relative overflow-hidden shadow-card-lg" style="background:linear-gradient(145deg,#2d6a36,#3A7D44,#4e9b5a);min-height:380px">
+        <!-- Grain overlay -->
+        <div class="absolute inset-0 opacity-[.08]" style="background-image:url('data:image/svg+xml,%3Csvg viewBox=\'0 0 200 200\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cfilter id=\'n\'%3E%3CfeTurbulence type=\'fractalNoise\' baseFrequency=\'0.8\' numOctaves=\'4\' stitchTiles=\'stitch\'/%3E%3C/filter%3E%3Crect width=\'100%25\' height=\'100%25\' filter=\'url(%23n)\'/%3E%3C/svg%3E');background-size:160px"></div>
+
+        <!-- Decorative circle top-right -->
+        <div class="absolute -top-12 -right-12 w-40 h-40 rounded-full opacity-20" style="background:radial-gradient(circle,#F4C430,transparent)"></div>
+        <div class="absolute -bottom-8 -left-8 w-32 h-32 rounded-full opacity-15" style="background:radial-gradient(circle,#fff,transparent)"></div>
+
+        <!-- Botanical SVG decoration -->
+        <svg class="absolute right-4 top-4 opacity-20" width="120" height="140" viewBox="0 0 120 140" fill="none">
+          <path d="M60 130 Q60 70 40 20" stroke="white" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M40 55 Q60 38 78 52" fill="white" opacity=".6"/>
+          <path d="M42 80 Q60 65 76 77" fill="white" opacity=".5"/>
+          <path d="M45 105 Q60 92 74 103" fill="white" opacity=".4"/>
+        </svg>
+
+        <!-- Content -->
+        <div class="relative z-10 p-10 flex flex-col justify-between h-full" style="min-height:380px">
+          <div>
+            <div class="w-16 h-16 rounded-[18px] flex items-center justify-center mb-6" style="background:rgba(255,255,255,.15);backdrop-filter:blur(8px)">
+              <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                <path d="M16 3 Q24 9 24 18 Q24 26 16 30 Q8 26 8 18 Q8 9 16 3Z" fill="white" opacity=".9"/>
+                <path d="M16 10 Q20 14 20 18 Q20 23 16 25 Q12 23 12 18 Q12 14 16 10Z" fill="#3A7D44" opacity=".8"/>
+              </svg>
+            </div>
+            <h3 class="font-script text-[2rem] text-white mb-3 leading-tight">Bahçede Buluşuyoruz</h3>
+            <p class="text-white/80 text-[.92rem] leading-[1.75] max-w-[300px]">Akyazı'nın kalbinde, yeşillikler içinde, antika bir sıcaklıkla misafirlerini karşılayan eşsiz bir mekan.</p>
+          </div>
+
+          <!-- Stats row -->
+          <div class="flex gap-6 mt-8 pt-6 border-t border-white/20">
+            <div>
+              <span class="font-serif font-black text-[1.8rem] text-gold leading-none block">4.3</span>
+              <span class="text-white/60 text-[.7rem] tracking-[1px] uppercase">Puan</span>
+            </div>
+            <div class="w-px bg-white/15"></div>
+            <div>
+              <span class="font-serif font-black text-[1.8rem] text-white leading-none block">500+</span>
+              <span class="text-white/60 text-[.7rem] tracking-[1px] uppercase">Misafir</span>
+            </div>
+            <div class="w-px bg-white/15"></div>
+            <div>
+              <span class="font-serif font-black text-[1.3rem] text-white leading-none block">Akyazı</span>
+              <span class="text-white/60 text-[.7rem] tracking-[1px] uppercase">Sakarya</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Rating badge -->
+      <div class="absolute -bottom-5 -right-5 bg-gold rounded-[16px] px-5 py-3 text-center shadow-gold">
+        <span class="font-serif font-black text-[2rem] text-bark leading-none block">★ 4.3</span>
+        <span class="text-[.68rem] font-bold text-bark-md tracking-[1px] uppercase">Müşteri Puanı</span>
+      </div>
+    </div>
+
+    <!-- Text -->
+    <div class="reveal delay-2">
+      <div class="inline-flex items-center gap-2 text-moss text-[.72rem] font-bold tracking-[2px] uppercase mb-3">Hakkımızda</div>
+      <h2 class="font-serif font-bold tracking-tight2 text-bark mb-5" style="font-size:clamp(1.7rem,3vw,2.6rem)">
+        Lezzetin ve <em class="not-italic text-moss">Huzurun</em> Buluşma Noktası
+      </h2>
+      <p class="text-bark-md leading-[1.9] mb-6 text-[.97rem]">
+        Bahçe Tadı, Akyazı'da keyifli bir kahvaltı, kaliteli bir kahve molası ve sevdiklerinizle huzurlu vakit geçirmek isteyenler için tasarlanmış sıcak bir buluşma noktasıdır. Bahçeli yapısı, ferah atmosferi, özenli sunumları ve aile dostu ortamıyla misafirlerine lezzet ve konforu bir arada sunar.
+      </p>
+      <ul class="flex flex-col gap-3">
+        <li class="flex items-start gap-3 text-bark-md text-[.94rem]"><span class="text-moss mt-[3px] text-xs">✦</span>Akyazı'da farklı ve özenli bir konsept</li>
+        <li class="flex items-start gap-3 text-bark-md text-[.94rem]"><span class="text-moss mt-[3px] text-xs">✦</span>Yıllarca güvenilirliğini kanıtlamış kaliteli servis</li>
+        <li class="flex items-start gap-3 text-bark-md text-[.94rem]"><span class="text-moss mt-[3px] text-xs">✦</span>Aileler ve arkadaş grupları için ideal buluşma noktası</li>
+        <li class="flex items-start gap-3 text-bark-md text-[.94rem]"><span class="text-moss mt-[3px] text-xs">✦</span>Şehir dışından gelenlerin de uğradığı tercih edilen mekan</li>
+        <li class="flex items-start gap-3 text-bark-md text-[.94rem]"><span class="text-moss mt-[3px] text-xs">✦</span>Samimi, sıcak ve nezih bir ortam anlayışı</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ MENU ═══ -->
+<section id="menu" class="relative py-24 px-[5%] overflow-hidden" style="background:#3E2723">
+  <!-- Top color bar -->
+  <div class="absolute top-0 left-0 right-0 h-1" style="background:linear-gradient(90deg,#F4C430,#3A7D44,#D32F2F,#1565C0,#F4C430)"></div>
+
+  <!-- Grain overlay -->
+  <div class="absolute inset-0 pointer-events-none opacity-[.04]"
+       style="background-image:url('data:image/svg+xml,%3Csvg viewBox=\'0 0 200 200\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cfilter id=\'n\'%3E%3CfeTurbulence type=\'fractalNoise\' baseFrequency=\'0.75\' numOctaves=\'4\' stitchTiles=\'stitch\'/%3E%3C/filter%3E%3Crect width=\'100%25\' height=\'100%25\' filter=\'url(%23n)\'/%3E%3C/svg%3E'); background-size:180px;"></div>
+
+  <div class="inline-flex items-center gap-2 text-gold text-[.72rem] font-bold tracking-[2px] uppercase mb-3">
+    <span class="w-5 h-px bg-gold/40 inline-block"></span>Menümüz<span class="w-5 h-px bg-gold/40 inline-block"></span>
+  </div>
+  <h2 class="font-serif font-bold tracking-tight2 text-cream mb-3" style="font-size:clamp(1.7rem,3vw,2.6rem)">
+    Her Damak Tadına <em class="not-italic text-moss-lt">Özel</em>
+  </h2>
+  <p class="text-bark-lt text-[.96rem] leading-[1.8] max-w-lg mb-8">Kahvaltıdan tatlıya, kahveden ana yemeğe uzanan zengin menümüzle her ziyarette yeni bir lezzet keşfedin.</p>
+
+  <!-- Tabs -->
+  <div class="flex flex-wrap gap-3 mb-8">
+    <button class="tab-btn active px-5 py-2 rounded-full border-2 border-white/15 text-bark-lt font-bold text-sm cursor-pointer hover:bg-gold hover:text-bark hover:border-gold transition-all duration-200" onclick="filterMenu('all',this)">Tümü</button>
+    <button class="tab-btn px-5 py-2 rounded-full border-2 border-white/15 text-bark-lt font-bold text-sm cursor-pointer hover:bg-gold hover:text-bark hover:border-gold transition-all duration-200 bg-transparent" onclick="filterMenu('kahvalti',this)">☀️ Kahvaltı</button>
+    <button class="tab-btn px-5 py-2 rounded-full border-2 border-white/15 text-bark-lt font-bold text-sm cursor-pointer hover:bg-gold hover:text-bark hover:border-gold transition-all duration-200 bg-transparent" onclick="filterMenu('kahve',this)">☕ Kahve</button>
+    <button class="tab-btn px-5 py-2 rounded-full border-2 border-white/15 text-bark-lt font-bold text-sm cursor-pointer hover:bg-gold hover:text-bark hover:border-gold transition-all duration-200 bg-transparent" onclick="filterMenu('tatli',this)">🍰 Tatlılar</button>
+    <button class="tab-btn px-5 py-2 rounded-full border-2 border-white/15 text-bark-lt font-bold text-sm cursor-pointer hover:bg-gold hover:text-bark hover:border-gold transition-all duration-200 bg-transparent" onclick="filterMenu('ana',this)">🍽️ Ana Yemekler</button>
+    <button class="tab-btn px-5 py-2 rounded-full border-2 border-white/15 text-bark-lt font-bold text-sm cursor-pointer hover:bg-gold hover:text-bark hover:border-gold transition-all duration-200 bg-transparent" onclick="filterMenu('icecek',this)">🥤 İçecekler</button>
+  </div>
+
+  <!-- Cards -->
+  <div id="menuGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+
+    <div class="menu-item rounded-[16px] p-5 border cursor-pointer hover:-translate-y-1 hover:border-gold/40 transition-all duration-300" data-cat="kahvalti"
+         style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.10)">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center text-[1.5rem] flex-shrink-0" style="background:rgba(255,255,255,.10)">🍳</div>
+        <div>
+          <h4 class="font-serif font-semibold text-cream text-[1.02rem]">Serpme Kahvaltı</h4>
+          <span class="text-[.66rem] font-bold tracking-[1px] uppercase px-2 py-[2px] rounded-full text-moss-lt" style="background:rgba(58,125,68,.28)">İmza Ürün</span>
+        </div>
+      </div>
+      <p class="text-bark-lt text-[.84rem] leading-relaxed">Mevsim peynirleri, reçeller, zeytinler, kaymak, bal ve taze domates-salatalıkla hazırlanan zengin kahvaltı tabağı.</p>
+    </div>
+
+    <div class="menu-item rounded-[16px] p-5 border cursor-pointer hover:-translate-y-1 hover:border-gold/40 transition-all duration-300" data-cat="kahvalti"
+         style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.10)">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center text-[1.5rem] flex-shrink-0" style="background:rgba(255,255,255,.10)">🥚</div>
+        <div>
+          <h4 class="font-serif font-semibold text-cream text-[1.02rem]">Sahanda Yumurta</h4>
+          <span class="text-[.66rem] font-bold tracking-[1px] uppercase px-2 py-[2px] rounded-full text-moss-lt" style="background:rgba(58,125,68,.28)">Kahvaltı</span>
+        </div>
+      </div>
+      <p class="text-bark-lt text-[.84rem] leading-relaxed">Tereyağlı ya da sucuklu, taze lezzetler eşliğinde sıcak servis.</p>
+    </div>
+
+    <div class="menu-item rounded-[16px] p-5 border cursor-pointer hover:-translate-y-1 hover:border-gold/40 transition-all duration-300" data-cat="kahve"
+         style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.10)">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center text-[1.5rem] flex-shrink-0" style="background:rgba(255,255,255,.10)">☕</div>
+        <div>
+          <h4 class="font-serif font-semibold text-cream text-[1.02rem]">Filtre Kahve</h4>
+          <span class="text-[.66rem] font-bold tracking-[1px] uppercase px-2 py-[2px] rounded-full text-moss-lt" style="background:rgba(58,125,68,.28)">Kahve</span>
+        </div>
+      </div>
+      <p class="text-bark-lt text-[.84rem] leading-relaxed">Özenle seçilmiş çekirdeklerden, ustaca demlenen filtre kahve deneyimi.</p>
+    </div>
+
+    <div class="menu-item rounded-[16px] p-5 border cursor-pointer hover:-translate-y-1 hover:border-gold/40 transition-all duration-300" data-cat="kahve"
+         style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.10)">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center text-[1.5rem] flex-shrink-0" style="background:rgba(255,255,255,.10)">🥤</div>
+        <div>
+          <h4 class="font-serif font-semibold text-cream text-[1.02rem]">Latte & Cappuccino</h4>
+          <span class="text-[.66rem] font-bold tracking-[1px] uppercase px-2 py-[2px] rounded-full text-moss-lt" style="background:rgba(58,125,68,.28)">Kahve</span>
+        </div>
+      </div>
+      <p class="text-bark-lt text-[.84rem] leading-relaxed">İtalyan usulü espresso bazlı kahveler; soğuk veya sıcak seçeneklerle.</p>
+    </div>
+
+    <div class="menu-item rounded-[16px] p-5 border cursor-pointer hover:-translate-y-1 hover:border-gold/40 transition-all duration-300" data-cat="tatli"
+         style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.10)">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center text-[1.5rem] flex-shrink-0" style="background:rgba(255,255,255,.10)">🍰</div>
+        <div>
+          <h4 class="font-serif font-semibold text-cream text-[1.02rem]">San Sebastian Cheesecake</h4>
+          <span class="text-[.66rem] font-bold tracking-[1px] uppercase px-2 py-[2px] rounded-full text-moss-lt" style="background:rgba(58,125,68,.28)">Sevilen Tatlı</span>
+        </div>
+      </div>
+      <p class="text-bark-lt text-[.84rem] leading-relaxed">Müşterilerin çok beğendiği, kremalı ve hafif yanmış üstüyle imzalı cheesecake.</p>
+    </div>
+
+    <div class="menu-item rounded-[16px] p-5 border cursor-pointer hover:-translate-y-1 hover:border-gold/40 transition-all duration-300" data-cat="tatli"
+         style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.10)">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center text-[1.5rem] flex-shrink-0" style="background:rgba(255,255,255,.10)">🧇</div>
+        <div>
+          <h4 class="font-serif font-semibold text-cream text-[1.02rem]">Waffle</h4>
+          <span class="text-[.66rem] font-bold tracking-[1px] uppercase px-2 py-[2px] rounded-full text-moss-lt" style="background:rgba(58,125,68,.28)">Tatlı</span>
+        </div>
+      </div>
+      <p class="text-bark-lt text-[.84rem] leading-relaxed">Meyveli, çikolatalı ya da Nutella'lı waffle seçenekleriyle keyifli bir tatlı molası.</p>
+    </div>
+
+    <div class="menu-item rounded-[16px] p-5 border cursor-pointer hover:-translate-y-1 hover:border-gold/40 transition-all duration-300" data-cat="ana"
+         style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.10)">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center text-[1.5rem] flex-shrink-0" style="background:rgba(255,255,255,.10)">🥟</div>
+        <div>
+          <h4 class="font-serif font-semibold text-cream text-[1.02rem]">El Açması Mantı</h4>
+          <span class="text-[.66rem] font-bold tracking-[1px] uppercase px-2 py-[2px] rounded-full text-moss-lt" style="background:rgba(58,125,68,.28)">Ana Yemek</span>
+        </div>
+      </div>
+      <p class="text-bark-lt text-[.84rem] leading-relaxed">Yoğurtlu ve domates soslu, ince açılmış hamurla hazırlanan geleneksel mantı.</p>
+    </div>
+
+    <div class="menu-item rounded-[16px] p-5 border cursor-pointer hover:-translate-y-1 hover:border-gold/40 transition-all duration-300" data-cat="ana"
+         style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.10)">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center text-[1.5rem] flex-shrink-0" style="background:rgba(255,255,255,.10)">🍔</div>
+        <div>
+          <h4 class="font-serif font-semibold text-cream text-[1.02rem]">Burger & Wrap</h4>
+          <span class="text-[.66rem] font-bold tracking-[1px] uppercase px-2 py-[2px] rounded-full text-moss-lt" style="background:rgba(58,125,68,.28)">Ana Yemek</span>
+        </div>
+      </div>
+      <p class="text-bark-lt text-[.84rem] leading-relaxed">Ev yapımı dokunuşlarla hazırlanan doyurucu burger ve wrap seçenekleri.</p>
+    </div>
+
+    <div class="menu-item rounded-[16px] p-5 border cursor-pointer hover:-translate-y-1 hover:border-gold/40 transition-all duration-300" data-cat="ana"
+         style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.10)">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center text-[1.5rem] flex-shrink-0" style="background:rgba(255,255,255,.10)">🍝</div>
+        <div>
+          <h4 class="font-serif font-semibold text-cream text-[1.02rem]">Makarna Çeşitleri</h4>
+          <span class="text-[.66rem] font-bold tracking-[1px] uppercase px-2 py-[2px] rounded-full text-moss-lt" style="background:rgba(58,125,68,.28)">Ana Yemek</span>
+        </div>
+      </div>
+      <p class="text-bark-lt text-[.84rem] leading-relaxed">Bolonez, kremalı mantar ve pesto gibi favori soslarla hazırlanan makarna tabakları.</p>
+    </div>
+
+    <div class="menu-item rounded-[16px] p-5 border cursor-pointer hover:-translate-y-1 hover:border-gold/40 transition-all duration-300" data-cat="ana"
+         style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.10)">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center text-[1.5rem] flex-shrink-0" style="background:rgba(255,255,255,.10)">🥩</div>
+        <div>
+          <h4 class="font-serif font-semibold text-cream text-[1.02rem]">Köfte</h4>
+          <span class="text-[.66rem] font-bold tracking-[1px] uppercase px-2 py-[2px] rounded-full text-moss-lt" style="background:rgba(58,125,68,.28)">Ana Yemek</span>
+        </div>
+      </div>
+      <p class="text-bark-lt text-[.84rem] leading-relaxed">Kendi baharatlarımızla hazırlanan, ızgarada pişirilen lezzetli köfte tabağı.</p>
+    </div>
+
+    <div class="menu-item rounded-[16px] p-5 border cursor-pointer hover:-translate-y-1 hover:border-gold/40 transition-all duration-300" data-cat="icecek"
+         style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.10)">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center text-[1.5rem] flex-shrink-0" style="background:rgba(255,255,255,.10)">🍋</div>
+        <div>
+          <h4 class="font-serif font-semibold text-cream text-[1.02rem]">Taze Sıkma & Limonatalar</h4>
+          <span class="text-[.66rem] font-bold tracking-[1px] uppercase px-2 py-[2px] rounded-full text-moss-lt" style="background:rgba(58,125,68,.28)">İçecek</span>
+        </div>
+      </div>
+      <p class="text-bark-lt text-[.84rem] leading-relaxed">Mevsim meyvelerinden hazırlanan taze ve ferahlatıcı soğuk içecekler.</p>
+    </div>
+
+    <div class="menu-item rounded-[16px] p-5 border cursor-pointer hover:-translate-y-1 hover:border-gold/40 transition-all duration-300" data-cat="icecek"
+         style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.10)">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center text-[1.5rem] flex-shrink-0" style="background:rgba(255,255,255,.10)">🍵</div>
+        <div>
+          <h4 class="font-serif font-semibold text-cream text-[1.02rem]">Çay & Bitki Çayları</h4>
+          <span class="text-[.66rem] font-bold tracking-[1px] uppercase px-2 py-[2px] rounded-full text-moss-lt" style="background:rgba(58,125,68,.28)">İçecek</span>
+        </div>
+      </div>
+      <p class="text-bark-lt text-[.84rem] leading-relaxed">Demlikten servis edilen çay ve özel harman bitki çayı seçenekleri.</p>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══ FAMILY ═══ -->
+<section id="aile" class="py-24 px-[5%]" style="background:linear-gradient(135deg,#E8F5E9 0%,#FFF9E6 100%)">
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+    <div class="reveal">
+      <div class="inline-flex items-center gap-2 text-moss text-[.72rem] font-bold tracking-[2px] uppercase mb-3">Aile &amp; Çocuk Dostu</div>
+      <h2 class="font-serif font-bold tracking-tight2 text-bark mb-5" style="font-size:clamp(1.7rem,3vw,2.6rem)">
+        Tüm Aileniz İçin <em class="not-italic text-moss">Güvenli</em> Ortam
+      </h2>
+      <p class="text-bark-md leading-[1.9] text-[.97rem] mb-8">
+        Geniş bahçe alanı ve çocuklu ailelerin rahat edebileceği yapısıyla Bahçe Tadı, sadece yemek yemek için değil keyifle vakit geçirmek için de tercih edilen bir mekandır.
+      </p>
+      <a href="#iletisim" class="inline-flex items-center gap-2 bg-moss text-white px-8 py-3.5 rounded-full font-bold text-[.95rem] no-underline shadow-green hover:bg-bark transition-colors duration-200">
+        🌿 Rezervasyon Yap
+      </a>
+    </div>
+
+    <div class="reveal delay-2 grid grid-cols-2 gap-4">
+      <div class="bg-white rounded-[20px] p-6 text-center shadow-card hover:-translate-y-1.5 transition-transform duration-300">
+        <span class="text-[2.2rem] block mb-3">🛝</span>
+        <h4 class="font-serif font-bold text-bark text-[1rem] mb-2">Çocuk Oyun Alanı</h4>
+        <p class="text-bark-md text-[.82rem] leading-relaxed">Güvenli ve eğlenceli oyun alanında çocuklarınız keyifle vakit geçirir.</p>
+      </div>
+      <div class="bg-moss rounded-[20px] p-6 text-center shadow-card hover:-translate-y-1.5 transition-transform duration-300">
+        <span class="text-[2.2rem] block mb-3">🌳</span>
+        <h4 class="font-serif font-bold text-white text-[1rem] mb-2">Geniş Bahçe</h4>
+        <p class="text-white/80 text-[.82rem] leading-relaxed">Ferah açık alan, huzurlu bir yemek deneyimi sunar.</p>
+      </div>
+      <div class="bg-white rounded-[20px] p-6 text-center shadow-card hover:-translate-y-1.5 transition-transform duration-300">
+        <span class="text-[2.2rem] block mb-3">👩</span>
+        <h4 class="font-serif font-bold text-bark text-[1rem] mb-2">Güvenli Ortam</h4>
+        <p class="text-bark-md text-[.82rem] leading-relaxed">Tek başına rahat oturulabilecek nezih ve güvenli bir mekan.</p>
+      </div>
+      <div class="bg-white rounded-[20px] p-6 text-center shadow-card hover:-translate-y-1.5 transition-transform duration-300">
+        <span class="text-[2.2rem] block mb-3">🍽️</span>
+        <h4 class="font-serif font-bold text-bark text-[1rem] mb-2">Herkes İçin Menü</h4>
+        <p class="text-bark-md text-[.82rem] leading-relaxed">Küçük misafirler için sevimli ve doyurucu seçenekler.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ WHY US ═══ -->
+<section class="bg-cream py-24 px-[5%]">
+  <div class="text-center max-w-lg mx-auto mb-12">
+    <div class="inline-flex items-center gap-2 text-moss text-[.72rem] font-bold tracking-[2px] uppercase mb-3">
+      <span class="w-5 h-px bg-moss/40 inline-block"></span>Neden Biz?<span class="w-5 h-px bg-moss/40 inline-block"></span>
+    </div>
+    <h2 class="font-serif font-bold tracking-tight2 text-bark" style="font-size:clamp(1.7rem,3vw,2.6rem)">
+      Bahçe Tadı'nı <em class="not-italic text-moss">Seçmeniz</em> İçin 5 Neden
+    </h2>
+  </div>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+    <div class="reveal bg-cream rounded-[20px] overflow-hidden shadow-card hover:-translate-y-1.5 hover:shadow-card-lg transition-all duration-300 relative group">
+      <div class="h-1.5" style="background:linear-gradient(90deg,#3A7D44,#6ABF69)"></div>
+      <div class="p-6 text-center">
+        <span class="absolute top-6 right-3 font-serif font-black text-[3rem] text-bark/[.05] leading-none select-none">01</span>
+        <div class="w-12 h-12 rounded-[14px] mx-auto mb-3 flex items-center justify-center text-[1.5rem]" style="background:linear-gradient(135deg,#E8F5E9,#c8eacc)">✨</div>
+        <h4 class="font-serif font-bold text-bark text-[.98rem] mb-2">Özenli Atmosfer</h4>
+        <p class="text-bark-md text-[.82rem] leading-relaxed">Akyazı'da farklı ve özgün bir konsept; antika detaylar, bahçe havası.</p>
+      </div>
+    </div>
+    <div class="reveal delay-1 bg-cream rounded-[20px] overflow-hidden shadow-card hover:-translate-y-1.5 hover:shadow-card-lg transition-all duration-300 relative group">
+      <div class="h-1.5" style="background:linear-gradient(90deg,#F4C430,#f7d96e)"></div>
+      <div class="p-6 text-center">
+        <span class="absolute top-6 right-3 font-serif font-black text-[3rem] text-bark/[.05] leading-none select-none">02</span>
+        <div class="w-12 h-12 rounded-[14px] mx-auto mb-3 flex items-center justify-center text-[1.5rem]" style="background:linear-gradient(135deg,#FFF9E6,#fdeaa0)">🌿</div>
+        <h4 class="font-serif font-bold text-bark text-[.98rem] mb-2">Bahçeli Ferah Ortam</h4>
+        <p class="text-bark-md text-[.82rem] leading-relaxed">Açık ve kapalı alanlarıyla her mevsim konforlu bir deneyim.</p>
+      </div>
+    </div>
+    <div class="reveal delay-2 bg-cream rounded-[20px] overflow-hidden shadow-card hover:-translate-y-1.5 hover:shadow-card-lg transition-all duration-300 relative group">
+      <div class="h-1.5" style="background:linear-gradient(90deg,#D32F2F,#ef5350)"></div>
+      <div class="p-6 text-center">
+        <span class="absolute top-6 right-3 font-serif font-black text-[3rem] text-bark/[.05] leading-none select-none">03</span>
+        <div class="w-12 h-12 rounded-[14px] mx-auto mb-3 flex items-center justify-center text-[1.5rem]" style="background:linear-gradient(135deg,#fde8e8,#f9c3c3)">☀️</div>
+        <h4 class="font-serif font-bold text-bark text-[.98rem] mb-2">Kahvaltıda Güçlü</h4>
+        <p class="text-bark-md text-[.82rem] leading-relaxed">Akyazı'nın en iyi kahvaltı mekanlarından biri olarak anılmaktadır.</p>
+      </div>
+    </div>
+    <div class="reveal delay-3 bg-cream rounded-[20px] overflow-hidden shadow-card hover:-translate-y-1.5 hover:shadow-card-lg transition-all duration-300 relative group">
+      <div class="h-1.5" style="background:linear-gradient(90deg,#1565C0,#42a5f5)"></div>
+      <div class="p-6 text-center">
+        <span class="absolute top-6 right-3 font-serif font-black text-[3rem] text-bark/[.05] leading-none select-none">04</span>
+        <div class="w-12 h-12 rounded-[14px] mx-auto mb-3 flex items-center justify-center text-[1.5rem]" style="background:linear-gradient(135deg,#e3f2fd,#b3d9f9)">☕</div>
+        <h4 class="font-serif font-bold text-bark text-[.98rem] mb-2">Kaliteli Kahve & Tatlı</h4>
+        <p class="text-bark-md text-[.82rem] leading-relaxed">San Sebastian, waffle ve özel kahvelerle unutulmaz lezzetler.</p>
+      </div>
+    </div>
+    <div class="reveal delay-4 bg-cream rounded-[20px] overflow-hidden shadow-card hover:-translate-y-1.5 hover:shadow-card-lg transition-all duration-300 relative group">
+      <div class="h-1.5" style="background:linear-gradient(90deg,#E65100,#ff7043)"></div>
+      <div class="p-6 text-center">
+        <span class="absolute top-6 right-3 font-serif font-black text-[3rem] text-bark/[.05] leading-none select-none">05</span>
+        <div class="w-12 h-12 rounded-[14px] mx-auto mb-3 flex items-center justify-center text-[1.5rem]" style="background:linear-gradient(135deg,#fce8d8,#f9c8a8)">⏰</div>
+        <h4 class="font-serif font-bold text-bark text-[.98rem] mb-2">Uzun Oturmaya Uygun</h4>
+        <p class="text-bark-md text-[.82rem] leading-relaxed">Acele ettirmeden, huzurla saatlerce oturmanıza imkân tanıyan ortam.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ REVIEWS ═══ -->
+<section id="yorumlar" class="py-24 px-[5%] relative overflow-hidden" style="background:#FDF6EC">
+  <!-- Background botanical -->
+  <svg class="absolute left-0 top-0 opacity-[.04] pointer-events-none" width="300" height="300" viewBox="0 0 300 300" fill="none">
+    <circle cx="0" cy="0" r="200" stroke="#3A7D44" stroke-width="60" fill="none"/>
+  </svg>
+  <svg class="absolute right-0 bottom-0 opacity-[.04] pointer-events-none" width="280" height="280" viewBox="0 0 280 280" fill="none">
+    <circle cx="280" cy="280" r="180" stroke="#F4C430" stroke-width="50" fill="none"/>
+  </svg>
+
+  <div class="text-center max-w-lg mx-auto mb-10">
+    <div class="inline-flex items-center gap-2 text-moss text-[.72rem] font-bold tracking-[2px] uppercase mb-3">
+      <span class="w-5 h-px bg-moss/40 inline-block"></span>Müşteri Yorumları<span class="w-5 h-px bg-moss/40 inline-block"></span>
+    </div>
+    <h2 class="font-serif font-bold tracking-tight2 text-bark mb-6" style="font-size:clamp(1.7rem,3vw,2.6rem)">
+      Misafirlerimiz <em class="not-italic text-moss">Ne Diyor?</em>
+    </h2>
+    <!-- Overall rating display -->
+    <div class="inline-flex items-center gap-5 bg-white rounded-[18px] px-7 py-4 shadow-card">
+      <div class="text-center">
+        <span class="font-serif font-black text-[2.8rem] text-bark leading-none block">4.3</span>
+        <div class="text-gold text-[1rem] tracking-[3px]">★★★★☆</div>
+        <span class="text-bark-lt text-[.72rem] tracking-[1px] uppercase mt-1 block">Genel Puan</span>
+      </div>
+      <div class="w-px h-12 bg-cream-dk"></div>
+      <div class="text-left">
+        <div class="flex items-center gap-2 mb-1"><span class="text-gold text-xs">★★★★★</span><div class="h-2 rounded-full bg-moss/80" style="width:90px"></div></div>
+        <div class="flex items-center gap-2 mb-1"><span class="text-gold text-xs">★★★★☆</span><div class="h-2 rounded-full bg-moss/50" style="width:60px"></div></div>
+        <div class="flex items-center gap-2"><span class="text-gold text-xs">★★★☆☆</span><div class="h-2 rounded-full bg-moss/25" style="width:30px"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+    <div class="reveal bg-white rounded-[20px] p-7 shadow-card hover:-translate-y-1.5 hover:shadow-card-lg transition-all duration-300 relative overflow-hidden">
+      <div class="absolute top-0 left-0 right-0 h-1" style="background:linear-gradient(90deg,#3A7D44,#6ABF69)"></div>
+      <div class="absolute -top-2 -right-2 font-serif text-[8rem] text-moss/20 leading-none select-none pointer-events-none" style="font-family:'Playfair Display',serif;line-height:1">"</div>
+      <div class="text-gold text-[1.1rem] tracking-[2px] mb-4">★★★★★</div>
+      <p class="text-bark-md text-[.94rem] leading-[1.75] mb-5 italic">"Akyazı'da bu kadar güzel bir mekan beklemiyordum. Bahçesi muhteşem, kahvaltısı enfes! Ailecek geldik ve çok memnun kaldık."</p>
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full flex items-center justify-center text-white font-bold text-[.9rem] flex-shrink-0" style="background:linear-gradient(135deg,#3A7D44,#6ABF69)">AK</div>
+        <div>
+          <div class="font-bold text-bark text-[.9rem]">Ayşe K.</div>
+          <div class="text-bark-lt text-[.75rem]">Akyazı, Sakarya</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal delay-1 bg-white rounded-[20px] p-7 shadow-card hover:-translate-y-1.5 hover:shadow-card-lg transition-all duration-300 relative overflow-hidden">
+      <div class="absolute top-0 left-0 right-0 h-1" style="background:linear-gradient(90deg,#F4C430,#f7d96e)"></div>
+      <div class="absolute -top-2 -right-2 font-serif text-[8rem] text-gold/20 leading-none select-none pointer-events-none" style="font-family:'Playfair Display',serif;line-height:1">"</div>
+      <div class="text-gold text-[1.1rem] tracking-[2px] mb-4">★★★★★</div>
+      <p class="text-bark-md text-[.94rem] leading-[1.75] mb-5 italic">"Ailecek gittiğimizde çocuklar oyun alanında eğlendi, biz kahvemizi huzurla içtik. Ortam çok güzel, tekrar geleceğiz."</p>
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full flex items-center justify-center text-white font-bold text-[.9rem] flex-shrink-0" style="background:linear-gradient(135deg,#F4C430,#E6A000)">MT</div>
+        <div>
+          <div class="font-bold text-bark text-[.9rem]">Mehmet T.</div>
+          <div class="text-bark-lt text-[.75rem]">Akyazı, Sakarya</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal delay-2 bg-white rounded-[20px] p-7 shadow-card hover:-translate-y-1.5 hover:shadow-card-lg transition-all duration-300 relative overflow-hidden">
+      <div class="absolute top-0 left-0 right-0 h-1" style="background:linear-gradient(90deg,#1565C0,#42a5f5)"></div>
+      <div class="absolute -top-2 -right-2 font-serif text-[8rem] text-cobalt/20 leading-none select-none pointer-events-none" style="font-family:'Playfair Display',serif;line-height:1">"</div>
+      <div class="text-gold text-[1.1rem] tracking-[2px] mb-4">★★★★☆</div>
+      <p class="text-bark-md text-[.94rem] leading-[1.75] mb-5 italic">"San Sebastian cheesecake'i gerçekten çok güzel. Kahvesi de kaliteli, sunumu özenli. Akyazı'da bu konsepti görmek sevindirici."</p>
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full flex items-center justify-center text-white font-bold text-[.9rem] flex-shrink-0" style="background:linear-gradient(135deg,#1565C0,#42a5f5)">ZA</div>
+        <div>
+          <div class="font-bold text-bark text-[.9rem]">Zeynep A.</div>
+          <div class="text-bark-lt text-[.75rem]">Akyazı, Sakarya</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ INFO STRIP ═══ -->
+<div class="relative py-10 px-[5%] overflow-hidden" style="background:linear-gradient(135deg,#2d6a36,#3A7D44)">
+  <!-- subtle radial glow -->
+  <div class="absolute inset-0 pointer-events-none" style="background:radial-gradient(ellipse 60% 80% at 50% 50%,rgba(106,191,105,.25) 0%,transparent 70%)"></div>
+  <div class="relative flex flex-wrap gap-6 justify-between items-center">
+    <div class="flex items-center gap-4">
+      <div class="w-12 h-12 rounded-[14px] flex items-center justify-center text-[1.3rem] flex-shrink-0" style="background:rgba(255,255,255,.15);backdrop-filter:blur(4px)">📍</div>
+      <div><strong class="text-white text-[.88rem] block">Adresimiz</strong><span class="text-white/70 text-[.82rem]">Yunus Emre Mah., Ada Cad., Akyazı / Sakarya</span></div>
+    </div>
+    <div class="w-px h-8 bg-white/15 hidden lg:block"></div>
+    <div class="flex items-center gap-4">
+      <div class="w-12 h-12 rounded-[14px] flex items-center justify-center text-[1.3rem] flex-shrink-0" style="background:rgba(255,255,255,.15);backdrop-filter:blur(4px)">🅿️</div>
+      <div><strong class="text-white text-[.88rem] block">Otopark</strong><span class="text-white/70 text-[.82rem]">Çevrede park imkânı mevcut</span></div>
+    </div>
+    <div class="w-px h-8 bg-white/15 hidden lg:block"></div>
+    <div class="flex items-center gap-4">
+      <div class="w-12 h-12 rounded-[14px] flex items-center justify-center text-[1.3rem] flex-shrink-0" style="background:rgba(255,255,255,.15);backdrop-filter:blur(4px)">📶</div>
+      <div><strong class="text-white text-[.88rem] block">Wi-Fi</strong><span class="text-white/70 text-[.82rem]">Ücretsiz internet bağlantısı</span></div>
+    </div>
+    <div class="w-px h-8 bg-white/15 hidden lg:block"></div>
+    <div class="flex items-center gap-4">
+      <div class="w-12 h-12 rounded-[14px] flex items-center justify-center text-[1.3rem] flex-shrink-0" style="background:rgba(255,255,255,.15);backdrop-filter:blur(4px)">🐾</div>
+      <div><strong class="text-white text-[.88rem] block">Doğa Dostu</strong><span class="text-white/70 text-[.82rem]">Canlılara saygılı mekan anlayışı</span></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══ CONTACT ═══ -->
+<section id="iletisim" class="bg-cream py-24 px-[5%]">
+  <div class="text-center max-w-lg mx-auto mb-12">
+    <div class="inline-flex items-center gap-2 text-moss text-[.72rem] font-bold tracking-[2px] uppercase mb-3">
+      <span class="w-5 h-px bg-moss/40 inline-block"></span>İletişim<span class="w-5 h-px bg-moss/40 inline-block"></span>
+    </div>
+    <h2 class="font-serif font-bold tracking-tight2 text-bark mb-3" style="font-size:clamp(1.7rem,3vw,2.6rem)">
+      Bize <em class="not-italic text-moss">Ulaşın</em>
+    </h2>
+    <p class="text-bark-md text-[.96rem] leading-relaxed">Rezervasyon veya bilgi almak için bize ulaşabilir, mekanımıza beklenmedik bir anda da gelebilirsiniz.</p>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+    <!-- Info -->
+    <div class="reveal">
+      <h3 class="font-serif font-bold text-bark text-[1.4rem] mb-6">Mekan Bilgileri</h3>
+
+      <div class="flex items-start gap-4 mb-5">
+        <div class="w-11 h-11 rounded-[12px] bg-moss-pl flex items-center justify-center text-[1.2rem] flex-shrink-0">📍</div>
+        <div>
+          <strong class="text-[.82rem] text-moss font-bold tracking-[.5px] uppercase block mb-1">Adres</strong>
+          <p class="text-bark-md text-[.94rem]">Yunus Emre Mah., Ada Cad., Akyazı / Sakarya</p>
+        </div>
+      </div>
+
+      <div class="flex items-start gap-4 mb-5">
+        <div class="w-11 h-11 rounded-[12px] bg-moss-pl flex items-center justify-center text-[1.2rem] flex-shrink-0">🕐</div>
+        <div>
+          <strong class="text-[.82rem] text-moss font-bold tracking-[.5px] uppercase block mb-2">Çalışma Saatleri</strong>
+          <div class="grid grid-cols-2 gap-2">
+            <div class="bg-cream-dk rounded-lg px-3 py-2 border-l-[3px] border-moss">
+              <span class="font-bold text-bark text-[.84rem] block">Pzt – Cuma</span>
+              <span class="text-bark-md text-[.82rem]">08:00 – 22:00</span>
+            </div>
+            <div class="bg-cream-dk rounded-lg px-3 py-2 border-l-[3px] border-moss">
+              <span class="font-bold text-bark text-[.84rem] block">Cumartesi</span>
+              <span class="text-bark-md text-[.82rem]">08:00 – 23:00</span>
+            </div>
+            <div class="bg-cream-dk rounded-lg px-3 py-2 border-l-[3px] border-moss">
+              <span class="font-bold text-bark text-[.84rem] block">Pazar</span>
+              <span class="text-bark-md text-[.82rem]">09:00 – 22:00</span>
+            </div>
+            <div class="bg-cream-dk rounded-lg px-3 py-2 border-l-[3px] border-gold">
+              <span class="font-bold text-bark text-[.84rem] block">Kahvaltı</span>
+              <span class="text-bark-md text-[.82rem]">08:00 – 12:00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-start gap-4 mb-5">
+        <div class="w-11 h-11 rounded-[12px] bg-moss-pl flex items-center justify-center text-[1.2rem] flex-shrink-0">🌐</div>
+        <div>
+          <strong class="text-[.82rem] text-moss font-bold tracking-[.5px] uppercase block mb-3">Sosyal Medya</strong>
+          <div class="flex gap-3 flex-wrap">
+            <a href="#" class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-white text-[.84rem] font-bold no-underline hover:-translate-y-[2px] transition-transform duration-200 shadow-card"
+               style="background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)">📸 Instagram</a>
+            <a href="#" class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-white text-[.84rem] font-bold no-underline hover:-translate-y-[2px] transition-transform duration-200 shadow-card"
+               style="background:#25D366">💬 WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Form -->
+    <div class="reveal delay-2 bg-cream-dk rounded-[24px] p-8 shadow-card">
+      <h3 class="font-serif font-bold text-bark text-[1.4rem] mb-6">Rezervasyon Yap</h3>
+      <div class="grid grid-cols-2 gap-4 mb-4">
+        <div>
+          <label class="block text-[.78rem] font-bold text-bark-md uppercase tracking-[.5px] mb-2">Ad Soyad</label>
+          <input type="text" placeholder="Adınız Soyadınız" class="w-full px-4 py-3 rounded-[12px] border-2 border-cream bg-white text-bark text-[.94rem] font-sans" />
+        </div>
+        <div>
+          <label class="block text-[.78rem] font-bold text-bark-md uppercase tracking-[.5px] mb-2">Telefon</label>
+          <input type="tel" placeholder="0 5__ ___ __ __" class="w-full px-4 py-3 rounded-[12px] border-2 border-cream bg-white text-bark text-[.94rem] font-sans" />
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-4 mb-4">
+        <div>
+          <label class="block text-[.78rem] font-bold text-bark-md uppercase tracking-[.5px] mb-2">Tarih</label>
+          <input type="date" class="w-full px-4 py-3 rounded-[12px] border-2 border-cream bg-white text-bark text-[.94rem] font-sans" />
+        </div>
+        <div>
+          <label class="block text-[.78rem] font-bold text-bark-md uppercase tracking-[.5px] mb-2">Saat</label>
+          <input type="time" class="w-full px-4 py-3 rounded-[12px] border-2 border-cream bg-white text-bark text-[.94rem] font-sans" />
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-4 mb-4">
+        <div>
+          <label class="block text-[.78rem] font-bold text-bark-md uppercase tracking-[.5px] mb-2">Kişi Sayısı</label>
+          <select class="w-full px-4 py-3 rounded-[12px] border-2 border-cream bg-white text-bark text-[.94rem] font-sans">
+            <option>1-2 Kişi</option><option>3-4 Kişi</option><option>5-6 Kişi</option><option>7+ Kişi</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-[.78rem] font-bold text-bark-md uppercase tracking-[.5px] mb-2">Bölge</label>
+          <select class="w-full px-4 py-3 rounded-[12px] border-2 border-cream bg-white text-bark text-[.94rem] font-sans">
+            <option>Bahçe</option><option>İç Mekan</option><option>Fark Etmez</option>
+          </select>
+        </div>
+      </div>
+      <div class="mb-5">
+        <label class="block text-[.78rem] font-bold text-bark-md uppercase tracking-[.5px] mb-2">Not (Opsiyonel)</label>
+        <textarea rows="3" placeholder="Özel istek ya da notunuzu yazabilirsiniz…" class="w-full px-4 py-3 rounded-[12px] border-2 border-cream bg-white text-bark text-[.94rem] font-sans resize-none"></textarea>
+      </div>
+      <button id="reserveBtn" onclick="submitReservation()" class="w-full py-3.5 rounded-full bg-moss text-white font-bold text-[1rem] cursor-pointer border-0 hover:bg-bark transition-colors duration-200 shadow-green font-sans">
+        🌿 Rezervasyonu Gönder
+      </button>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="py-16 px-[5%]" style="background:#3E2723">
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-white/10 mb-8">
+    <div>
+      <div class="font-serif font-black text-[1.7rem] leading-none tracking-tight2 mb-2">
+        <span class="l-b">b</span><span class="l-a">a</span><span class="l-h">h</span><span class="l-c">ç</span><span class="l-e">e</span><span class="mx-[3px] text-bark-lt"> </span><span class="l-t">t</span><span class="l-a2">a</span><span class="l-d">d</span><span class="l-i">ı</span>
+      </div>
+      <span class="text-[.6rem] text-bark-lt font-bold tracking-[2px] uppercase block mb-4">Cafe &amp; Bistro · Akyazı, Sakarya</span>
+      <p class="text-bark-lt text-[.88rem] leading-[1.75] max-w-[280px]">Bahçede huzur, masada lezzet. Akyazı'nın sıcak kafe-restoranı.</p>
+      <div class="flex gap-3 mt-5">
+        <a href="#" class="w-9 h-9 rounded-full bg-white/8 flex items-center justify-center text-[1rem] no-underline hover:bg-moss transition-colors duration-200 hover:-translate-y-0.5 transform">📸</a>
+        <a href="#" class="w-9 h-9 rounded-full bg-white/8 flex items-center justify-center text-[1rem] no-underline hover:bg-moss transition-colors duration-200 hover:-translate-y-0.5 transform">💬</a>
+        <a href="#" class="w-9 h-9 rounded-full bg-white/8 flex items-center justify-center text-[1rem] no-underline hover:bg-moss transition-colors duration-200 hover:-translate-y-0.5 transform">📘</a>
+      </div>
+    </div>
+    <div>
+      <h4 class="font-serif text-cream text-[1rem] mb-5">Hızlı Bağlantılar</h4>
+      <ul class="flex flex-col gap-3 list-none">
+        <li><a href="#hero" class="text-bark-lt text-[.87rem] no-underline hover:text-gold transition-colors duration-200">Ana Sayfa</a></li>
+        <li><a href="#hakkimizda" class="text-bark-lt text-[.87rem] no-underline hover:text-gold transition-colors duration-200">Hakkımızda</a></li>
+        <li><a href="#menu" class="text-bark-lt text-[.87rem] no-underline hover:text-gold transition-colors duration-200">Menü</a></li>
+        <li><a href="#aile" class="text-bark-lt text-[.87rem] no-underline hover:text-gold transition-colors duration-200">Aile Dostu</a></li>
+        <li><a href="#yorumlar" class="text-bark-lt text-[.87rem] no-underline hover:text-gold transition-colors duration-200">Yorumlar</a></li>
+        <li><a href="#iletisim" class="text-bark-lt text-[.87rem] no-underline hover:text-gold transition-colors duration-200">Rezervasyon</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="font-serif text-cream text-[1rem] mb-5">Menü Kategorileri</h4>
+      <ul class="flex flex-col gap-3 list-none">
+        <li><a href="#menu" class="text-bark-lt text-[.87rem] no-underline hover:text-gold transition-colors duration-200">☀️ Kahvaltı</a></li>
+        <li><a href="#menu" class="text-bark-lt text-[.87rem] no-underline hover:text-gold transition-colors duration-200">☕ Kahve Çeşitleri</a></li>
+        <li><a href="#menu" class="text-bark-lt text-[.87rem] no-underline hover:text-gold transition-colors duration-200">🍰 Tatlılar</a></li>
+        <li><a href="#menu" class="text-bark-lt text-[.87rem] no-underline hover:text-gold transition-colors duration-200">🍽️ Ana Yemekler</a></li>
+        <li><a href="#menu" class="text-bark-lt text-[.87rem] no-underline hover:text-gold transition-colors duration-200">🥤 İçecekler</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="flex flex-wrap justify-between items-center gap-4">
+    <p class="text-[.78rem]" style="color:rgba(161,136,127,.5)">© 2025 Bahçe Tadı Cafe &amp; Bistro. Tüm hakları saklıdır.</p>
+    <p class="text-[.78rem]" style="color:rgba(161,136,127,.5)">Yunus Emre Mah., Ada Cad., Akyazı / Sakarya</p>
+  </div>
+</footer>
+
+
+<!-- Scroll Top -->
+<button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})"
+  class="fixed bottom-7 right-7 z-50 w-12 h-12 rounded-full bg-moss text-white text-[1.2rem] flex items-center justify-center border-0 cursor-pointer shadow-green hover:bg-bark transition-colors duration-200">↑</button>
+
+
+<script>
+  // Navbar scroll
+  const navbar = document.getElementById('navbar');
+  const scrollTopBtn = document.getElementById('scrollTop');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 80) {
+      navbar.classList.add('shadow-[0_4px_30px_rgba(62,39,35,.18)]');
+      scrollTopBtn.classList.add('show');
+    } else {
+      scrollTopBtn.classList.remove('show');
+    }
+  });
+
+  // Mobile menu
+  function toggleMobileMenu() {
+    const m = document.getElementById('mobileMenu');
+    m.classList.toggle('hidden');
+    m.classList.toggle('flex');
+  }
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => io.observe(el));
+
+  // Menu filter
+  function filterMenu(cat, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.menu-item').forEach(card => {
+      if (cat === 'all' || card.dataset.cat === cat) {
+        card.style.display = '';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+
+  // Reservation
+  function submitReservation() {
+    const btn = document.getElementById('reserveBtn');
+    btn.textContent = '✅ Rezervasyon Alındı!';
+    btn.style.background = '#3E2723';
+    setTimeout(() => {
+      btn.textContent = '🌿 Rezervasyonu Gönder';
+      btn.style.background = '';
+    }, 3000);
+  }
+</script>
+</body>
+</html>
